@@ -1,0 +1,26 @@
+{
+  "name": "json-placeholder-mcp",
+  "version": "1.0.0",
+  "description": "This project is for me to practice.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "inspect": "npm run build && mcp-inspector --protocol-era modern node dist/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.13.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}
