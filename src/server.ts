@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { UserTools } from "./tools/users.js";
+import { PostTools } from "./tools/posts.js";
 
 serveStdio(() => {
   const server = new McpServer({
@@ -9,6 +10,7 @@ serveStdio(() => {
   });
 
   new UserTools(server);
+  new PostTools(server);
 
   return server;
 });
