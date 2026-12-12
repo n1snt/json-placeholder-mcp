@@ -1,5 +1,8 @@
-import { McpServer } from "@modelcontextprotocol/server";
+import { McpServer, completable } from "@modelcontextprotocol/server";
 import z from "zod";
+
+// JSONPlaceholder's sample posts have IDs 1–100.
+const postIds = Array.from({ length: 100 }, (_, index) => String(index + 1));
 
 export class PromptRegistry {
 
@@ -20,7 +23,10 @@ export class PromptRegistry {
         {
           description: "Summarize a post and the comments on it.",
           argsSchema: z.object({
-            postId: z.string().regex(/^[1-9]\d*$/).describe("Post ID, for example 1"),
+            postId: completable(
+              z.string().regex(/^[1-9]\d*$/).describe("Post ID, for example 1"),
+              (prefix) => postIds.filter((id) => id.startsWith(prefix)),
+            ),
           }),
         },
         ({ postId }) => ({
