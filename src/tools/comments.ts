@@ -33,7 +33,6 @@ export class CommentTools extends BaseTools {
       const comments = z.array(comment).parse(await response.json());
       return this.toolResult({ comments });
     });
-
   }
 
   private getCommentById() {
