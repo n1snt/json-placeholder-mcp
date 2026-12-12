@@ -14,4 +14,11 @@ export class BaseTools {
   }
 
   protected registerTools() { }
+
+  protected toolResult(data: Record<string, unknown>) {
+    return {
+      structuredContent: data,
+      content: [{ type: "text" as const, text: JSON.stringify(data) }],
+    };
+  }
 }

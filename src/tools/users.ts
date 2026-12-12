@@ -95,13 +95,6 @@ export class UserTools extends BaseTools {
     );
   }
 
-  private toolResult(data: Record<string, unknown>) {
-    return {
-      structuredContent: data,
-      content: [{ type: "text" as const, text: JSON.stringify(data) }],
-    };
-  }
-
    private async writeUsers(
     method: "POST" | "PATCH" | "DELETE",
     path: string,
